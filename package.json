@@ -5,7 +5,7 @@
   "main": "stellar-integration/StellarBridge.js",
   "scripts": {
     "demo": "node stellar-integration/TestnetDemo.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test mandate/engine.test.mjs mandate/dashboard.test.mjs"
   },
   "dependencies": {
     "stellar-sdk": "^10.4.1"
