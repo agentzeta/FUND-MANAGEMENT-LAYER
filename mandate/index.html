@@ -1,0 +1,44 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Mandate | FML</title>
+<style>
+body{background:#10232b;color:#edf6f4;font:16px system-ui;margin:5% auto;padding:0 5%;max-width:960px}small,b{color:#82e0c0;letter-spacing:1px}h1{font:48px Georgia;margin:18px 0}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:18px}section{background:#19353f;padding:22px;border-radius:16px}button,select{padding:11px;border:none;border-radius:6px;margin:4px 2px;background:#c7f4e2;color:#10232b;cursor:pointer;font-weight:bold}select{width:100%}progress{width:100%;accent-color:#82e0c0}li{padding:7px}p{line-height:1.6}
+</style>
+<small>FML / SIMULATION ONLY</small><h1>Mandate × Poolfolio</h1>
+<p>Sign a rebalance, switch managers, then try to execute the old order.</p>
+<main><section><b>01 / MANDATE</b><p id=current></p><select aria-label="Manager and rating" id=pick></select>
+<button id=appoint>Appoint</button><button id=revoke>Revoke selected</button>
+<p>Move from Alpha to Gamma · 50% cap</p>
+<button id=normal>Sign $50</button><button id=large>Sign $150</button><button id=run>Execute signed order</button></section>
+<section><b>02 / POOLFOLIO</b><h2 id=value></h2><div id=basket></div><p id=units></p>
+<button id=mark>+$12 fees / −$8 Alpha</button><button id=freeze>Freeze prices</button><button id=redeem>Redeem 100 shares</button></section></main>
+<h3>Decision history</h3><ol aria-live=polite id=historyList></ol>
+<script type=module>
+import {demo,sign} from './engine.mjs'
+const $=id=>document.getElementById(id)
+const {fund:f,managers}=await demo()
+for(const m of managers) $('pick').add(new Option(m.id+' / '+m.role+' / '+m.rating,m.id))
+let pending
+const money=x=>'$'+(x/100).toFixed(2)
+function render(message){
+  $('current').textContent=f.manager+' · mandate '+f.epoch
+  $('value').textContent=money(f.nav)+' NAV'
+  $('basket').innerHTML=f.positions.map((x,i)=>['Alpha','Beta','Gamma'][i]+' LP · '+money(x)+'<progress max="'+(f.nav||1)+'" value="'+x+'"></progress>').join('')
+  $('units').textContent=f.shares/100+' shares · '+money(f.cash)+' cash'
+  $('freeze').textContent=f.frozen?'Resume pricing':'Freeze prices'
+  const item=document.createElement('li')
+  item.textContent=message
+  $('historyList').prepend(item)
+}
+const bind=(id,fn)=>$(id).onclick=async()=>{try{render(await fn())}catch(e){render('Blocked · '+e.message)}}
+bind('appoint',()=>{f.appoint($('pick').value);return 'Appointed '+f.manager+' · holdings unchanged'})
+bind('revoke',()=>{f.revoke($('pick').value);return 'Revoked '+$('pick').value})
+for(const [id,x] of [['normal',5000],['large',15000]]) bind(id,async()=>{
+  const o=f.order(0,2,x)
+  pending=[o,await sign(managers.find(m=>m.id===o.manager).key,o)]
+  return o.manager+' signed '+money(x)
+})
+bind('run',async()=>{if(!pending)throw Error('Sign first');await f.execute(...pending);return 'Rebalanced '+money(pending[0].amount)})
+bind('mark',()=>{f.mark(1200,800);return 'Recorded net +$4'})
+bind('freeze',()=>{f.frozen=!f.frozen;return f.frozen?'Prices frozen':'Pricing resumed'})
+bind('redeem',()=> 'In-kind value redeemed · '+money(f.redeem(10000)))
+render('Four synthetic credentials verified · ratings out of 100')
+</script>
