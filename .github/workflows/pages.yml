@@ -21,8 +21,10 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          mkdir preview
-          cp -r index.html style.css team.webp mandate agentcv-finance preview/
+          mkdir -p preview/mandate preview/agentcv-finance
+          cp index.html style.css team.webp preview/
+          cp mandate/index.html preview/mandate/
+          cp agentcv-finance/index.html preview/agentcv-finance/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: preview
