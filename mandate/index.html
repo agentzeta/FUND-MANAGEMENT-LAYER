@@ -1,0 +1,15 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Mandate | FundFabric</title><link rel=stylesheet href="../style.css"><body class="dark"><main>
+<nav><strong><a href="../">Mandate</a></strong><div class=row><a href="../mandate/">Mandate</a><a href="../agentcv-finance/">AgentCV Finance</a></div></nav>
+<header><div><small>01   /   Manager oversight</small><h1>Change managers.<br><em>Keep the fund.</em></h1><p>See what happens to an outstanding instruction when a human manager hands a portfolio to an AI agent.</p><a class=cta href="#preview">Try a handover  ↓</a></div>
+<figure aria-label="Fictional managers"><div><span>Mira</span></div><div><span>Atlas</span></div><div><span>Delta</span></div></figure></header>
+<article id=preview><small>Interactive scenario   /   Illustrative values</small><h2>Who can act now?</h2><div class=row><b id=who>Mira · Human manager</b><b>$1,000 portfolio</b></div><p>Mira prepared a $50 rebalance. Appoint Atlas before that instruction reaches the desk.</p>
+<button id=next>Appoint Atlas</button><button id=old>Test Mira’s order</button><button id=reset>Reset</button><output aria-live=polite id=result>Pending review · No holdings have moved.</output>
+<script>
+let changed=false
+const el=id=>document.getElementById(id)
+function change(flag){changed=flag;el('who').textContent=flag?'Atlas · AI manager':'Mira · Human manager';el('result').textContent=flag?'Atlas appointed · Holdings unchanged':'Pending review · No holdings have moved.'}
+el('next').onclick=()=>change(true)
+el('old').onclick=()=>el('result').textContent=changed?'Blocked · Mira no longer manages this portfolio.':'Mira is still appointed. Try switching managers first.'
+el('reset').onclick=()=>change(false)
+</script></article>
+<footer>FundFabric   /   FML <span>Synthetic preview · No live trading</span></footer></main></body></html>

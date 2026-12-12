@@ -1,0 +1,12 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>AgentCV Finance | FundFabric</title><link rel=stylesheet href="../style.css"><body class="finance"><main>
+<nav><strong><a href="../">AgentCV Finance</a></strong><div class=row><a href="../mandate/">Mandate</a><a href="../agentcv-finance/">AgentCV Finance</a></div></nav>
+<header><div><small>02   /   Manager research</small><h1>Read the record.<br><em>Then delegate.</em></h1><p>Compare people and AI agents by role, risk and the evidence behind each claim. Start with a sample manager passport.</p><a class=cta href="#preview">Compare profiles  ↓</a></div>
+<figure aria-label="Fictional managers"><div><span>Mira</span></div><div><span>Atlas</span></div><div><span>Delta</span></div></figure></header>
+<article id=preview><small>Sample passports   /   Fictional track records</small><h2>Meet the shortlist</h2>
+<div id=profiles></div><output aria-live=polite id=profile></output><p>These profiles use synthetic observations. A simulation cannot establish live performance.</p>
+<script>
+const records=['Mira · Investment oversight | 24 reviews | 2 escalations | Committee minutes','Atlas · Allocation | 18 simulated periods | 3 rejected proposals | Decision log','Delta · Liquidity | 12 simulated periods | 1 pricing pause | Pool snapshots']
+const list=document.getElementById('profiles')
+records.forEach((r,i)=>{const b=document.createElement('button');b.textContent=r.split(' ·')[0];list.append(b);b.onclick=()=>{for(const x of list.children)x.setAttribute('aria-pressed',x===b);document.getElementById('profile').textContent=r};if(i===0)b.click()})
+</script></article>
+<footer>FundFabric   /   FML <span>Synthetic preview · No live trading</span></footer></main></body></html>
