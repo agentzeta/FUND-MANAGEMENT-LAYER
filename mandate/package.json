@@ -1,1 +1,0 @@
-{"name":"fml-mandate","private":true,"scripts":{"test":"node --test *.test.mjs"},"devDependencies":{"solc":"0.8.28","@ethereumjs/vm":"8.1.1"}}
