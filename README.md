@@ -25,9 +25,9 @@ We're actively seeking:
 
 ### 📧 Contact
 
-- **Partnerships**: partnerships@fundfabric.xyz (coming soon)
-- **Technical**: dev@fundfabric.xyz (coming soon)
-- **General**: team@fundfabric.xyz (coming soon)
+- **Partnerships**:  (coming soon)
+- **Technical**:  (coming soon)
+- **General**:  (coming soon)
 
 ### 📜 License
 
